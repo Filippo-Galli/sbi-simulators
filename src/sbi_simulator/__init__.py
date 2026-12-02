@@ -53,6 +53,13 @@ SIMULATORS = {
     "UniformGaussian": UniformGaussian,
 }
 
+try:  # optional: pip install sbi-simulator[pde]
+    from .APEBench import APEBench
+except ImportError:
+    pass
+else:
+    SIMULATORS["APEBench"] = APEBench
+
 __all__ = [
     "AR1",
     "GAUSSIAN_GAUSSIAN_PRESETS",
