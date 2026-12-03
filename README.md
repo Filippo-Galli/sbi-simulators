@@ -6,6 +6,7 @@ A Python library of benchmark simulation models for Simulation-Based Inference (
 
 - **Standard benchmark tasks**:
   - `AR1`
+  - `APEBench` (1D PDE scenarios; optional, `pip install ".[pde]"`)
   - `BimodalGaussians`
   - `DoubleWell`
   - `GaussianGaussian`
@@ -59,6 +60,17 @@ sim = TwoMoons(seed=42)
 thetas = sim.sample_prior(10)
 x = sim.simulate(thetas)
 print("Simulated shapes:", x.shape)
+```
+
+## APEBench PDE Scenarios
+
+`APEBench` wraps difficulty-mode scenarios from [APEBench](https://arxiv.org/abs/2411.00180), solved with [exponax](https://github.com/Ceyron/exponax). The free PDE difficulties are the parameters and the initial state is fixed. Install the extra with `pip install ".[pde]"`.
+
+```python
+from sbi_simulator import APEBench
+
+sim = APEBench("diff_burgers_sc")  # or "diff_adv_diff"; see APEBENCH_SCENARIOS
+x = sim.simulate(sim.sample_prior(10))  # (10, num_points * num_steps)
 ```
 
 ## Custom Presets & Priors
