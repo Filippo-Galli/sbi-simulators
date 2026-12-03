@@ -5,6 +5,7 @@
   numpy,
   pyro-ppl,
   pytestCheckHook,
+  scikit-learn,
   scipy,
   setuptools,
   torch,
@@ -12,7 +13,7 @@
 }:
 buildPythonPackage (finalAttrs: {
   pname = "sbi-simulator";
-  version = "0.3.1";
+  version = "0.3.2";
   pyproject = true;
 
   src = lib.fileset.toSource {
@@ -45,6 +46,7 @@ buildPythonPackage (finalAttrs: {
 
   nativeCheckInputs = [
     pytestCheckHook
+    scikit-learn
   ];
 
   meta = {

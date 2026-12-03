@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sbi-simulator"
-version = "0.3.1"
+version = "0.3.2"
 description = "Simulation-based inference (SBI) benchmark simulators"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -27,6 +27,7 @@ pde = [
 test = [
     "pytest>=8.0",
     "pytest-cov>=5.0",
+    "scikit-learn>=1.4",
 ]
 
 [tool.setuptools.packages.find]
